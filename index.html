@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0C447C">
+<title>فيوتينوفا - زيارات المناديب</title>
+<style>
+  :root { --navy:#0C447C; --navy-dark:#042C53; --navy-light:#E6F1FB; --bg:#f3f5f8; --danger:#c0392b; --success:#1e8a4c; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family:'Segoe UI', Tahoma, Arial, sans-serif; background:var(--bg); color:#1a1a1a; padding-bottom:90px; }
+  header { background:var(--navy-dark); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; }
+  header .brand { display:flex; align-items:center; gap:8px; font-weight:700; letter-spacing:.5px; }
+  header .brand svg { flex-shrink:0; }
+  header button { background:rgba(255,255,255,.15); border:none; color:#fff; padding:8px 12px; border-radius:8px; font-size:13px; }
+  .container { padding:16px; max-width:480px; margin:0 auto; }
+  .card { background:#fff; border-radius:14px; padding:18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .hidden { display:none !important; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p.sub { color:#666; font-size:13px; margin:0 0 16px; }
+  label { display:block; font-size:13px; color:#444; margin:0 0 6px; font-weight:600; }
+  input, select, textarea { width:100%; padding:12px; border:1px solid #dde2e8; border-radius:10px; font-size:15px; margin-bottom:14px; background:#fafbfc; font-family:inherit; }
+  textarea { resize:vertical; min-height:70px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button.primary { width:100%; background:var(--navy); color:#fff; border:none; padding:14px; border-radius:10px; font-size:16px; font-weight:700; }
+  button.primary:active { background:var(--navy-dark); }
+  button.ghost { width:100%; background:#fff; color:var(--navy); border:1.5px solid var(--navy); padding:12px; border-radius:10px; font-size:14px; font-weight:600; }
+  .err { color:var(--danger); font-size:13px; margin-top:-6px; margin-bottom:10px; min-height:16px; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:12px 20px; border-radius:10px; font-size:14px; z-index:999; opacity:0; transition:opacity .25s; pointer-events:none; max-width:90%; text-align:center; }
+  .toast.show { opacity:1; }
+  .quick-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .quick-btn { background:#fff; border:none; border-radius:14px; padding:22px 10px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.06); font-weight:700; color:var(--navy); font-size:15px; }
+  .quick-btn i { display:block; font-size:26px; margin-bottom:8px; }
+  .status-bar { display:flex; align-items:center; justify-content:space-between; background:#fff; border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:13px; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; margin-left:6px; }
+  .dot.on { background:var(--success); } .dot.off { background:var(--danger); }
+  .pill { background:var(--navy-light); color:var(--navy); padding:3px 10px; border-radius:20px; font-size:12px; font-weight:700; }
+  .visit-item { border-bottom:1px solid #eef0f3; padding:12px 0; display:flex; justify-content:space-between; align-items:center; }
+  .visit-item:last-child { border-bottom:none; }
+  .visit-item .name { font-weight:700; font-size:14px; }
+  .visit-item .meta { font-size:12px; color:#888; margin-top:2px; }
+  .badge-sync { font-size:11px; padding:3px 8px; border-radius:20px; font-weight:700; }
+  .badge-sync.pending { background:#fff3cd; color:#8a6d00; }
+  .badge-sync.synced { background:#d4edda; color:#1e7e34; }
+  .empty { text-align:center; color:#999; font-size:13px; padding:20px 0; }
+  .gps-line { font-size:12px; color:#777; margin:-8px 0 12px; display:flex; align-items:center; gap:5px; }
+  .field-back { background:none; border:none; color:var(--navy); font-size:14px; padding:0; margin-bottom:14px; font-weight:600; }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- ===== شاشة الدخول ===== -->
+<div id="loginScreen">
+  <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div style="width:100%; max-width:360px;">
+      <div style="text-align:center; margin-bottom:28px;">
+        <svg width="56" height="48" viewBox="0 0 56 48" style="margin-bottom:10px;"><polygon points="28,2 52,15 52,33 28,46 4,33 4,15" fill="#0C447C"/><polygon points="28,10 44,19 28,28 12,19" fill="#fff"/><polygon points="28,22 44,31 28,40 12,31" fill="#fff"/></svg>
+        <h1 style="font-size:20px;">فيوتينوفا</h1>
+        <p class="sub" style="margin:0;">تطبيق تسجيل الزيارات</p>
+      </div>
+      <div class="card">
+        <label>الإيميل</label>
+        <input type="email" id="loginEmail" placeholder="rep@futinnova.com" autocomplete="username">
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPassword" autocomplete="current-password">
+        <p class="err" id="loginError"></p>
+        <button class="primary" onclick="doLogin()">تسجيل الدخول</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== التطبيق بعد الدخول ===== -->
+<div id="appScreen" class="hidden">
+  <header>
+    <div class="brand">
+      <svg width="22" height="19" viewBox="0 0 56 48"><polygon points="28,2 52,15 52,33 28,46 4,33 4,15" fill="#85B7EB"/></svg>
+      FUTINNOVA
+    </div>
+    <button onclick="doLogout()">خروج</button>
+  </header>
+
+  <div class="container">
+    <div class="status-bar">
+      <span id="repNameLabel">...</span>
+      <span><span class="dot" id="netDot"></span><span id="netLabel">...</span></span>
+    </div>
+
+    <div id="pendingBanner" class="card hidden" style="background:#fff3cd; border:1px solid #ffe08a;">
+      <p style="margin:0; font-size:13px; color:#8a6d00;"><i>⏳</i> <span id="pendingCount">0</span> زيارة محفوظة محليًا في انتظار الاتصال بالإنترنت — هترفع تلقائيًا.</p>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="homeView">
+      <div class="quick-grid" style="margin-bottom:18px;">
+        <button class="quick-btn" onclick="openVisitForm()"><i>📝</i>تسجيل زيارة جديدة</button>
+        <button class="quick-btn" onclick="showMyVisits()"><i>📋</i>زياراتي اليوم</button>
+      </div>
+      <div class="card">
+        <p class="sub" style="margin-bottom:10px;">آخر 5 زيارات مسجّلة</p>
+        <div id="recentVisitsList"><p class="empty">جاري التحميل...</p></div>
+      </div>
+    </div>
+
+    <!-- فورم الزيارة -->
+    <div id="visitFormView" class="hidden">
+      <button class="field-back" onclick="showHome()">→ رجوع</button>
+      <div class="card">
+        <h1 id="visitFormTitle">تسجيل زيارة</h1>
+        <p class="sub" id="visitFormSub"></p>
+
+        <label id="targetLabel">اختر</label>
+        <input type="text" id="targetSearch" placeholder="ابحث بالاسم..." oninput="filterTargets()">
+        <select id="targetSelect" size="5" style="height:130px;"></select>
+
+        <div class="gps-line" id="gpsLine"><span id="gpsIcon">📍</span> <span id="gpsStatus">جاري تحديد الموقع...</span></div>
+
+        <div class="row2">
+          <div><label>المدة (دقيقة)</label><input type="number" id="fDuration" value="15"></div>
+          <div><label>النتيجة</label><select id="fResult"><option>ناجحة</option><option>لم تتم</option><option>مؤجلة</option></select></div>
+        </div>
+        <div class="row2">
+          <div><label>المنتجات المعروضة</label><input type="text" id="fProducts" placeholder="مثال: Futimmune"></div>
+          <div><label>عينات مجانية</label><input type="number" id="fSamples" value="0"></div>
+        </div>
+        <label>تقييم الزيارة</label>
+        <select id="fRating">
+          <option value="5">ممتاز (5)</option><option value="4">جيد جداً (4)</option>
+          <option value="3" selected>جيد (3)</option><option value="2">مقبول (2)</option><option value="1">ضعيف (1)</option>
+        </select>
+        <label>ملاحظات</label>
+        <textarea id="fNotes" placeholder="أي ملاحظات عن الزيارة..."></textarea>
+        <p class="err" id="visitFormError"></p>
+        <button class="primary" onclick="submitVisit()">حفظ الزيارة</button>
+      </div>
+    </div>
+
+    <!-- قائمة زياراتي -->
+    <div id="myVisitsView" class="hidden">
+      <button class="field-back" onclick="showHome()">→ رجوع</button>
+      <div class="card">
+        <h1>زياراتي اليوم</h1>
+        <div id="myVisitsList"><p class="empty">جاري التحميل...</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCymTFJLVjXbuZ0bo5sN6Z-ZdW3ECvGeU0",
+    authDomain: "futinnova-erp.firebaseapp.com",
+    projectId: "futinnova-erp",
+    storageBucket: "futinnova-erp.firebasestorage.app",
+    messagingSenderId: "671208626312",
+    appId: "1:671208626312:web:512191cbb6d21c63dce73d"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  const QUEUE_KEY = 'futinnova_pending_visits';
+  const CACHE_KEY = 'futinnova_targets_cache';
+
+  let repProfile = null;   // { id, name, region, kind: 'medical'|'sales' }
+  let targets = [];        // قائمة الأطباء أو العملاء حسب نوع المندوب
+  let currentLat = null, currentLng = null;
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2600);
+  }
+
+  // ============ الشبكة ============
+  function updateNetStatus() {
+    const online = navigator.onLine;
+    document.getElementById('netDot').className = 'dot ' + (online ? 'on' : 'off');
+    document.getElementById('netLabel').textContent = online ? 'متصل' : 'غير متصل';
+    if (online) flushQueue();
+  }
+  window.addEventListener('online', updateNetStatus);
+  window.addEventListener('offline', updateNetStatus);
+
+  // ============ قائمة الانتظار (Offline Queue) ============
+  function getQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch(e) { return []; } }
+  function setQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); renderPendingBanner(); }
+  function renderPendingBanner() {
+    const q = getQueue();
+    document.getElementById('pendingBanner').classList.toggle('hidden', q.length === 0);
+    document.getElementById('pendingCount').textContent = q.length;
+  }
+
+  async function flushQueue() {
+    let q = getQueue();
+    if (q.length === 0) return;
+    const remaining = [];
+    for (const v of q) {
+      try {
+        const { _localId, ...data } = v;
+        await addDoc(collection(db, 'visits'), data);
+      } catch (e) {
+        remaining.push(v);
+      }
+    }
+    setQueue(remaining);
+    if (remaining.length < q.length) { toast(`✅ تم رفع ${q.length - remaining.length} زيارة كانت في الانتظار`); loadRecentVisits(); }
+  }
+
+  // ============ تسجيل الدخول ============
+  window.doLogin = async function() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errBox = document.getElementById('loginError');
+    errBox.textContent = '';
+    if (!email || !password) { errBox.textContent = 'أدخل الإيميل وكلمة المرور'; return; }
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (e) {
+      errBox.textContent = navigator.onLine ? 'بيانات الدخول غير صحيحة' : 'لا يوجد اتصال بالإنترنت - الدخول لأول مرة يحتاج نت';
+    }
+  };
+  window.doLogout = function() { repProfile = null; localStorage.removeItem('futinnova_rep_profile'); signOut(auth); };
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      await resolveRepProfile(user.email);
+      if (!repProfile) {
+        toast('حسابك غير مربوط بأي مندوب — راجع الإدارة');
+        return;
+      }
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appScreen').classList.remove('hidden');
+      document.getElementById('repNameLabel').textContent = `${repProfile.name} (${repProfile.kind === 'medical' ? 'مندوب طبي' : 'مندوب مبيعات'})`;
+      updateNetStatus();
+      renderPendingBanner();
+      loadRecentVisits();
+    } else {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('appScreen').classList.add('hidden');
+    }
+  });
+
+  // مطابقة المستخدم بسجله كمندوب طبي أو مندوب مبيعات عن طريق authEmail
+  async function resolveRepProfile(email) {
+    repProfile = null;
+    const cachedProfile = localStorage.getItem('futinnova_rep_profile');
+    try {
+      const medSnap = await getDocs(query(collection(db, 'medicalReps'), where('authEmail', '==', email.toLowerCase())));
+      if (!medSnap.empty) {
+        const d = medSnap.docs[0];
+        repProfile = { id: d.id, name: d.data().name, region: d.data().region, kind: 'medical' };
+      } else {
+        const salesSnap = await getDocs(query(collection(db, 'salesReps'), where('authEmail', '==', email.toLowerCase())));
+        if (!salesSnap.empty) {
+          const d = salesSnap.docs[0];
+          repProfile = { id: d.id, name: d.data().name, region: d.data().region, kind: 'sales' };
+        }
+      }
+      if (repProfile) localStorage.setItem('futinnova_rep_profile', JSON.stringify(repProfile));
+    } catch (e) {
+      // أوفلاين - استخدم آخر بروفايل محفوظ لو موجود
+      if (cachedProfile) repProfile = JSON.parse(cachedProfile);
+    }
+  }
+
+  // ============ تحميل قائمة الأطباء / العملاء (مع كاش للعمل أوفلاين) ============
+  async function loadTargets() {
+    const cacheKey = CACHE_KEY + '_' + repProfile.kind;
+    try {
+      const colName = repProfile.kind === 'medical' ? 'doctors' : 'customers';
+      const snap = await getDocs(collection(db, colName));
+      targets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      localStorage.setItem(cacheKey, JSON.stringify(targets));
+    } catch (e) {
+      const cached = localStorage.getItem(cacheKey);
+      targets = cached ? JSON.parse(cached) : [];
+    }
+  }
+
+  function fillTargetSelect(list) {
+    const sel = document.getElementById('targetSelect');
+    sel.innerHTML = list.map(t => `<option value="${t.id}">${t.name}${t.region ? ' - ' + t.region : ''}</option>`).join('') || '<option disabled>لا توجد نتائج</option>';
+  }
+  window.filterTargets = function() {
+    const q = document.getElementById('targetSearch').value.trim().toLowerCase();
+    const filtered = q ? targets.filter(t => (t.name||'').toLowerCase().includes(q)) : targets;
+    fillTargetSelect(filtered);
+  };
+
+  // ============ GPS ============
+  function captureLocation() {
+    currentLat = null; currentLng = null;
+    const statusEl = document.getElementById('gpsStatus');
+    const iconEl = document.getElementById('gpsIcon');
+    statusEl.textContent = 'جاري تحديد الموقع...'; iconEl.textContent = '📍';
+    if (!navigator.geolocation) { statusEl.textContent = 'الموقع غير مدعوم في هذا الجهاز'; return; }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        currentLat = pos.coords.latitude; currentLng = pos.coords.longitude;
+        statusEl.textContent = 'تم تحديد الموقع ✓'; iconEl.textContent = '✅';
+      },
+      (err) => { statusEl.textContent = 'تعذّر تحديد الموقع (هيُحفظ من غيره)'; iconEl.textContent = '⚠️'; },
+      { enableHighAccuracy:true, timeout:10000 }
+    );
+  }
+
+  // ============ التنقل بين الشاشات ============
+  window.showHome = function() {
+    document.getElementById('homeView').classList.remove('hidden');
+    document.getElementById('visitFormView').classList.add('hidden');
+    document.getElementById('myVisitsView').classList.add('hidden');
+  };
+  window.openVisitForm = async function() {
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('visitFormView').classList.remove('hidden');
+    document.getElementById('myVisitsView').classList.add('hidden');
+    document.getElementById('visitFormError').textContent = '';
+    document.getElementById('targetSearch').value = '';
+    const isMed = repProfile.kind === 'medical';
+    document.getElementById('visitFormTitle').textContent = isMed ? 'تسجيل زيارة طبيب' : 'تسجيل زيارة عميل';
+    document.getElementById('visitFormSub').textContent = repProfile.name + ' - ' + (repProfile.region || '');
+    document.getElementById('targetLabel').textContent = isMed ? 'اختر الطبيب' : 'اختر العميل (صيدلية/مخزن)';
+    document.getElementById('targetSearch').placeholder = isMed ? 'ابحث باسم الطبيب...' : 'ابحث باسم العميل...';
+    await loadTargets();
+    fillTargetSelect(targets);
+    captureLocation();
+  };
+
+  window.submitVisit = async function() {
+    const errBox = document.getElementById('visitFormError');
+    errBox.textContent = '';
+    const targetId = document.getElementById('targetSelect').value;
+    if (!targetId) { errBox.textContent = 'اختر الطبيب/العميل من القائمة'; return; }
+    const selectedTarget = targets.find(t => String(t.id) === String(targetId));
+    const now = new Date();
+    // Canonical IDs are saved exactly as Firestore document IDs, without UI prefixes.
+    const data = {
+      type: repProfile.kind === 'medical' ? 'medical' : 'sales',
+      targetId: String(targetId),
+      targetName: selectedTarget?.name || '',
+      repId: String(repProfile.id),
+      repName: repProfile.name || '',
+      repKind: repProfile.kind,
+      date: now.toISOString().split('T')[0],
+      visitTime: now.toTimeString().slice(0,5),
+      duration: parseInt(document.getElementById('fDuration').value) || 15,
+      result: document.getElementById('fResult').value,
+      products: document.getElementById('fProducts').value,
+      samples: parseInt(document.getElementById('fSamples').value) || 0,
+      rating: parseInt(document.getElementById('fRating').value) || 3,
+      notes: document.getElementById('fNotes').value,
+      lat: currentLat, lng: currentLng,
+      source: 'mobile', createdAt: now, updatedAt: now
+    };
+    try {
+      if (!navigator.onLine) throw new Error('offline');
+      await addDoc(collection(db, 'visits'), data);
+      toast('✅ تم حفظ الزيارة بنجاح');
+    } catch (e) {
+      const q = getQueue();
+      q.push({ ...data, _localId: Date.now() });
+      setQueue(q);
+      toast('📴 محفوظة محليًا - هترفع تلقائيًا لما النت يرجع');
+    }
+    showHome();
+    loadRecentVisits();
+  };
+
+  // ============ عرض الزيارات ============
+  async function loadRecentVisits() {
+    const container = document.getElementById('recentVisitsList');
+    const pending = getQueue();
+    let synced = [];
+    try {
+      const snap = await getDocs(query(collection(db, 'visits'), where('repId', '==', repProfile.id)));
+      synced = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (e) { /* أوفلاين - هنعرض بس المحفوظ محليًا */ }
+    renderVisitList(container, pending, synced, 5);
+  }
+
+  window.showMyVisits = async function() {
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('myVisitsView').classList.remove('hidden');
+    document.getElementById('visitFormView').classList.add('hidden');
+    const container = document.getElementById('myVisitsList');
+    container.innerHTML = '<p class="empty">جاري التحميل...</p>';
+    const today = new Date().toISOString().split('T')[0];
+    const pending = getQueue().filter(v => v.date === today);
+    let synced = [];
+    try {
+      const snap = await getDocs(query(collection(db, 'visits'), where('repId', '==', repProfile.id), where('date', '==', today)));
+      synced = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (e) {}
+    renderVisitList(container, pending, synced, 50);
+  };
+
+  function targetName(v) {
+    const list = targets.length ? targets : [];
+    const rawId = String(v.targetId || '').replace(/^[dc]_/, '');
+    const t = list.find(x => String(x.id) === rawId);
+    return t ? t.name : (v.targetName || (v.type === 'medical' ? 'طبيب' : 'عميل'));
+  }
+
+  function renderVisitList(container, pending, synced, limit) {
+    const all = [...pending.map(v => ({...v, _pending:true})), ...synced.map(v => ({...v, _pending:false}))]
+      .sort((a,b) => (b.createdAt?.seconds || b._localId || 0) - (a.createdAt?.seconds || a._localId || 0))
+      .slice(0, limit);
+    if (all.length === 0) { container.innerHTML = '<p class="empty">لا توجد زيارات مسجّلة</p>'; return; }
+    container.innerHTML = all.map(v => `
+      <div class="visit-item">
+        <div>
+          <div class="name">${targetName(v)}</div>
+          <div class="meta">${v.date} · ${v.result || ''} ${v.lat ? '· 📍' : ''}</div>
+        </div>
+        <span class="badge-sync ${v._pending ? 'pending' : 'synced'}">${v._pending ? 'قيد الرفع' : 'تم الرفع'}</span>
+      </div>`).join('');
+  }
+
+  // محاولة رفع الطابور كل 20 ثانية لو النت رجع فجأة من غير حدث online
+  setInterval(() => { if (navigator.onLine) flushQueue(); }, 20000);
+</script>
+</body>
+</html>
