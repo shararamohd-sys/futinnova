@@ -2,431 +2,450 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2B45">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0C447C">
+<meta name="apple-mobile-web-app-title" content="Futinnova">
 <title>فيوتينوفا - زيارات المناديب</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#0C447C; --navy-dark:#042C53; --navy-light:#E6F1FB; --bg:#f3f5f8; --danger:#c0392b; --success:#1e8a4c; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin:0; font-family:'Segoe UI', Tahoma, Arial, sans-serif; background:var(--bg); color:#1a1a1a; padding-bottom:90px; }
-  header { background:var(--navy-dark); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; }
-  header .brand { display:flex; align-items:center; gap:8px; font-weight:700; letter-spacing:.5px; }
-  header .brand svg { flex-shrink:0; }
-  header button { background:rgba(255,255,255,.15); border:none; color:#fff; padding:8px 12px; border-radius:8px; font-size:13px; }
-  .container { padding:16px; max-width:480px; margin:0 auto; }
-  .card { background:#fff; border-radius:14px; padding:18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  :root { --navy:#0D2B45; --navy-2:#1A4570; --gold:#C4A265; --gold-2:#b08d4f; --gold-soft:#f6efe1; --bg:#f3f5f9; --ink:#1f2d3d; --muted:#6b7a8c; --line:#e3e8ef; --ok:#1f9d55; --bad:#d64545; --warn:#c98a00; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0; }
+  body { font-family:'Cairo','Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; padding-bottom:calc(24px + env(safe-area-inset-bottom)); font-size:15px; }
   .hidden { display:none !important; }
-  h1 { font-size:18px; margin:0 0 4px; }
-  p.sub { color:#666; font-size:13px; margin:0 0 16px; }
-  label { display:block; font-size:13px; color:#444; margin:0 0 6px; font-weight:600; }
-  input, select, textarea { width:100%; padding:12px; border:1px solid #dde2e8; border-radius:10px; font-size:15px; margin-bottom:14px; background:#fafbfc; font-family:inherit; }
-  textarea { resize:vertical; min-height:70px; }
+  button { font-family:inherit; cursor:pointer; }
+  input, select, textarea { font-family:inherit; width:100%; padding:12px 13px; border:1px solid #d5dce6; border-radius:11px; font-size:16px; background:#fff; color:var(--ink); }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(196,162,101,.22); }
+  textarea { min-height:76px; resize:vertical; }
+  label { display:block; font-size:13px; font-weight:700; color:#3b4a5c; margin:0 0 6px; }
+  .f { margin-bottom:14px; }
   .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  button.primary { width:100%; background:var(--navy); color:#fff; border:none; padding:14px; border-radius:10px; font-size:16px; font-weight:700; }
-  button.primary:active { background:var(--navy-dark); }
-  button.ghost { width:100%; background:#fff; color:var(--navy); border:1.5px solid var(--navy); padding:12px; border-radius:10px; font-size:14px; font-weight:600; }
-  .err { color:var(--danger); font-size:13px; margin-top:-6px; margin-bottom:10px; min-height:16px; }
-  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:12px 20px; border-radius:10px; font-size:14px; z-index:999; opacity:0; transition:opacity .25s; pointer-events:none; max-width:90%; text-align:center; }
-  .toast.show { opacity:1; }
-  .quick-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .quick-btn { background:#fff; border:none; border-radius:14px; padding:22px 10px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.06); font-weight:700; color:var(--navy); font-size:15px; }
-  .quick-btn i { display:block; font-size:26px; margin-bottom:8px; }
-  .status-bar { display:flex; align-items:center; justify-content:space-between; background:#fff; border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:13px; }
-  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; margin-left:6px; }
-  .dot.on { background:var(--success); } .dot.off { background:var(--danger); }
-  .pill { background:var(--navy-light); color:var(--navy); padding:3px 10px; border-radius:20px; font-size:12px; font-weight:700; }
-  .visit-item { border-bottom:1px solid #eef0f3; padding:12px 0; display:flex; justify-content:space-between; align-items:center; }
-  .visit-item:last-child { border-bottom:none; }
-  .visit-item .name { font-weight:700; font-size:14px; }
-  .visit-item .meta { font-size:12px; color:#888; margin-top:2px; }
-  .badge-sync { font-size:11px; padding:3px 8px; border-radius:20px; font-weight:700; }
-  .badge-sync.pending { background:#fff3cd; color:#8a6d00; }
-  .badge-sync.synced { background:#d4edda; color:#1e7e34; }
-  .empty { text-align:center; color:#999; font-size:13px; padding:20px 0; }
-  .gps-line { font-size:12px; color:#777; margin:-8px 0 12px; display:flex; align-items:center; gap:5px; }
-  .field-back { background:none; border:none; color:var(--navy); font-size:14px; padding:0; margin-bottom:14px; font-weight:600; }
+  .btn { width:100%; min-height:50px; border:none; border-radius:12px; font-size:16px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn-primary { background:var(--navy); color:#fff; } .btn-primary:active { background:var(--navy-2); }
+  .btn-gold { background:var(--gold); color:#fff; } .btn-gold:active { background:var(--gold-2); }
+  .btn[disabled] { opacity:.6; }
+  .err { color:var(--bad); font-size:13px; min-height:18px; margin:-4px 0 10px; }
+  .card { background:#fff; border-radius:16px; padding:16px; margin-bottom:14px; box-shadow:0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08); border:1px solid var(--line); }
+  .wrap { max-width:520px; margin:0 auto; padding:14px; }
+
+  /* login */
+  .login { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; background:radial-gradient(700px 400px at 90% -10%, rgba(196,162,101,.28), transparent 60%), linear-gradient(150deg,#0a2236,var(--navy) 50%,var(--navy-2)); }
+  .login .box { width:100%; max-width:380px; background:#fff; border-radius:20px; padding:28px 22px 22px; box-shadow:0 24px 50px rgba(0,0,0,.3); text-align:center; }
+  .logo { width:72px; height:72px; margin:0 auto 10px; }
+  .login h1 { font-size:22px; color:var(--navy); font-weight:800; }
+  .login .sub { color:var(--muted); font-size:13px; margin-bottom:18px; }
+  .login .box .f { text-align:right; }
+  .pw { position:relative; } .pw input { padding-left:44px; } .pw button { position:absolute; left:6px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:18px; padding:8px; color:var(--muted); }
+
+  /* header */
+  header { position:sticky; top:0; z-index:20; background:var(--navy); color:#fff; padding:calc(10px + env(safe-area-inset-top)) 14px 10px; display:flex; align-items:center; gap:10px; }
+  header .back { background:rgba(255,255,255,.12); border:none; color:#fff; width:38px; height:38px; border-radius:10px; font-size:18px; }
+  header .ttl { flex:1; min-width:0; }
+  header .ttl b { display:block; font-size:16px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header .ttl small { font-size:12px; color:var(--gold); }
+  header .out { background:rgba(255,255,255,.12); border:none; color:#fff; padding:8px 12px; border-radius:10px; font-size:13px; font-weight:700; }
+  .net { display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#cfd9e4; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--bad); } .dot.on { background:#2ecc71; box-shadow:0 0 6px #2ecc71; }
+
+  .pending { background:#fff7e0; border:1px solid #f3dc9a; color:#7a5600; border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:14px; display:flex; gap:8px; align-items:center; }
+  .pending button { margin-right:auto; background:#7a5600; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; }
+  .stat h4 { font-size:12px; color:var(--muted); font-weight:700; }
+  .stat .v { font-size:22px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; }
+  .stat .s { font-size:11.5px; color:var(--muted); }
+  .bar { height:7px; background:#eef2f7; border-radius:6px; overflow:hidden; margin-top:6px; } .bar div { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-2)); border-radius:6px; }
+
+  .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .action { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 10px; text-align:center; font-weight:800; color:var(--navy); font-size:15px; }
+  .action .ic { width:48px; height:48px; border-radius:14px; background:var(--gold-soft); color:var(--gold-2); display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font-size:24px; }
+  .action.main { background:var(--navy); color:#fff; border-color:var(--navy); } .action.main .ic { background:rgba(255,255,255,.12); color:var(--gold); }
+  .sec-t { font-size:14px; font-weight:800; color:var(--navy); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+  .sec-t a { font-size:12.5px; color:var(--gold-2); text-decoration:none; font-weight:700; }
+
+  /* visit list */
+  .vi { display:flex; gap:10px; align-items:center; padding:11px 0; border-bottom:1px solid #eef1f5; }
+  .vi:last-child { border-bottom:none; }
+  .vi .av { width:40px; height:40px; flex:none; border-radius:12px; background:#eaf0f7; color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .vi .tx { flex:1; min-width:0; } .vi .nm { font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .vi .mt { font-size:12px; color:var(--muted); }
+  .chip { font-size:11px; font-weight:800; padding:3px 9px; border-radius:20px; white-space:nowrap; }
+  .c-ok { background:#e6f6ec; color:#16733f; } .c-wait { background:#fff6db; color:#8a6200; } .c-bad { background:#fdecec; color:#a42828; } .c-mid { background:#e8f1fb; color:#1d5fa3; }
+  .empty { text-align:center; color:var(--muted); font-size:13px; padding:22px 0; }
+
+  /* target picker */
+  .search { position:relative; } .search input { padding-right:40px; } .search span { position:absolute; right:13px; top:50%; transform:translateY(-50%); color:var(--muted); }
+  .targets { max-height:240px; overflow:auto; border:1px solid var(--line); border-radius:12px; margin-top:8px; background:#fff; }
+  .t { padding:11px 12px; border-bottom:1px solid #f0f3f7; display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .t:last-child { border-bottom:none; } .t small { color:var(--muted); font-size:12px; }
+  .t.sel { background:var(--gold-soft); box-shadow:inset -4px 0 0 var(--gold); }
+  .t .grp { font-size:10.5px; color:var(--gold-2); font-weight:800; }
+  .gps { font-size:12.5px; color:var(--muted); display:flex; gap:6px; align-items:center; margin:10px 0 14px; }
+  .seg { display:flex; background:#eef2f7; border-radius:12px; padding:4px; gap:4px; margin-bottom:14px; }
+  .seg button { flex:1; border:none; background:none; border-radius:9px; padding:9px 4px; font-weight:800; font-size:13.5px; color:var(--muted); }
+  .seg button.on { background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .seg.res button.on[data-v="ناجحة"] { color:var(--ok); } .seg.res button.on[data-v="لم تتم"] { color:var(--bad); } .seg.res button.on[data-v="مؤجلة"] { color:var(--warn); }
+  .stars { display:flex; gap:6px; direction:ltr; justify-content:flex-end; margin-bottom:14px; }
+  .stars button { background:none; border:none; font-size:30px; color:#d5dce6; padding:0 2px; line-height:1; }
+  .stars button.on { color:var(--gold); }
+  .prods { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .prods button { border:1px solid #d5dce6; background:#fff; border-radius:20px; padding:7px 12px; font-size:13px; font-weight:700; color:#3b4a5c; }
+  .prods button.on { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .stepper { display:flex; align-items:center; border:1px solid #d5dce6; border-radius:11px; overflow:hidden; background:#fff; }
+  .stepper button { width:44px; height:46px; border:none; background:#f3f6fa; font-size:20px; font-weight:800; color:var(--navy); }
+  .stepper input { border:none; text-align:center; border-radius:0; padding:0; height:46px; }
+
+  .toast { position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:#0f2a43; color:#fff; padding:12px 18px; border-radius:12px; font-size:14px; font-weight:700; z-index:99; opacity:0; transition:.25s; pointer-events:none; max-width:92%; text-align:center; box-shadow:0 10px 26px rgba(0,0,0,.25); }
+  .toast.show { opacity:1; transform:translateX(-50%); } .toast.bad { background:#5a1a1a; }
+  .install { display:flex; gap:10px; align-items:center; background:var(--gold-soft); border:1px solid #ead8b4; border-radius:12px; padding:10px 12px; margin-bottom:14px; font-size:13px; color:#6b4f1f; }
+  .install button { margin-right:auto; background:var(--gold); color:#fff; border:none; border-radius:8px; padding:7px 12px; font-weight:800; font-size:12.5px; }
+  .ver { text-align:center; font-size:11px; color:var(--muted); margin-top:10px; }
 </style>
 </head>
 <body>
-
 <div id="toast" class="toast"></div>
 
-<!-- ===== شاشة الدخول ===== -->
-<div id="loginScreen">
-  <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;">
-    <div style="width:100%; max-width:360px;">
-      <div style="text-align:center; margin-bottom:28px;">
-        <svg width="56" height="48" viewBox="0 0 56 48" style="margin-bottom:10px;"><polygon points="28,2 52,15 52,33 28,46 4,33 4,15" fill="#0C447C"/><polygon points="28,10 44,19 28,28 12,19" fill="#fff"/><polygon points="28,22 44,31 28,40 12,31" fill="#fff"/></svg>
-        <h1 style="font-size:20px;">فيوتينوفا</h1>
-        <p class="sub" style="margin:0;">تطبيق تسجيل الزيارات</p>
-      </div>
-      <div class="card">
-        <label>الإيميل</label>
-        <input type="email" id="loginEmail" placeholder="rep@futinnova.com" autocomplete="username">
-        <label>كلمة المرور</label>
-        <input type="password" id="loginPassword" autocomplete="current-password">
-        <p class="err" id="loginError"></p>
-        <button class="primary" onclick="doLogin()">تسجيل الدخول</button>
-      </div>
-    </div>
+<!-- ===== الدخول ===== -->
+<section id="loginScreen" class="login">
+  <div class="box">
+    <svg class="logo" viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#0D2B45"/><polygon points="28,8 46,18 46,38 28,48 10,38 10,18" fill="#C4A265"/><polygon points="28,16 39,22 28,28 17,22" fill="#fff"/><polygon points="28,28 39,34 28,40 17,34" fill="#fff" opacity=".85"/></svg>
+    <h1>فيوتينوفا</h1>
+    <p class="sub">تطبيق زيارات المناديب</p>
+    <div class="f"><label>الإيميل</label><input type="email" id="loginEmail" placeholder="rep@futinnova.com" autocomplete="username" inputmode="email" dir="ltr"></div>
+    <div class="f"><label>كلمة المرور</label><div class="pw"><input type="password" id="loginPassword" autocomplete="current-password" dir="ltr"><button type="button" id="pwEye" aria-label="إظهار كلمة المرور">👁</button></div></div>
+    <p class="err" id="loginError"></p>
+    <button class="btn btn-primary" id="loginBtn">تسجيل الدخول</button>
+    <p class="ver" id="verLine"></p>
   </div>
-</div>
+</section>
 
-<!-- ===== التطبيق بعد الدخول ===== -->
-<div id="appScreen" class="hidden">
+<!-- ===== التطبيق ===== -->
+<section id="appScreen" class="hidden">
   <header>
-    <div class="brand">
-      <svg width="22" height="19" viewBox="0 0 56 48"><polygon points="28,2 52,15 52,33 28,46 4,33 4,15" fill="#85B7EB"/></svg>
-      FUTINNOVA
-    </div>
-    <button onclick="doLogout()">خروج</button>
+    <button class="back hidden" id="backBtn" aria-label="رجوع">→</button>
+    <div class="ttl"><b id="hdrTitle">فيوتينوفا</b><small id="hdrSub"></small></div>
+    <span class="net"><span class="dot" id="netDot"></span><span id="netLabel"></span></span>
+    <button class="out" id="logoutBtn">خروج</button>
   </header>
 
-  <div class="container">
-    <div class="status-bar">
-      <span id="repNameLabel">...</span>
-      <span><span class="dot" id="netDot"></span><span id="netLabel">...</span></span>
-    </div>
+  <div class="wrap">
+    <div id="installBox" class="install hidden"><span>📲 ثبّت التطبيق على الموبايل عشان يفتح من غير نت</span><button id="installBtn">تثبيت</button></div>
+    <div id="pendingBanner" class="pending hidden"><span>⏳</span><span><b id="pendingCount">0</b> زيارة محفوظة على الموبايل هترفع لما النت يرجع</span><button id="syncNow">رفع الآن</button></div>
 
-    <div id="pendingBanner" class="card hidden" style="background:#fff3cd; border:1px solid #ffe08a;">
-      <p style="margin:0; font-size:13px; color:#8a6d00;"><i>⏳</i> <span id="pendingCount">0</span> زيارة محفوظة محليًا في انتظار الاتصال بالإنترنت — هترفع تلقائيًا.</p>
-    </div>
-
-    <!-- الشاشة الرئيسية -->
+    <!-- الرئيسية -->
     <div id="homeView">
-      <div class="quick-grid" style="margin-bottom:18px;">
-        <button class="quick-btn" onclick="openVisitForm()"><i>📝</i>تسجيل زيارة جديدة</button>
-        <button class="quick-btn" onclick="showMyVisits()"><i>📋</i>زياراتي اليوم</button>
+      <div class="stats" id="stats"></div>
+      <div class="actions">
+        <button class="action main" id="goNew"><div class="ic">＋</div>تسجيل زيارة</button>
+        <button class="action" id="goMine"><div class="ic">☰</div>زياراتي</button>
       </div>
       <div class="card">
-        <p class="sub" style="margin-bottom:10px;">آخر 5 زيارات مسجّلة</p>
-        <div id="recentVisitsList"><p class="empty">جاري التحميل...</p></div>
+        <div class="sec-t">آخر الزيارات <a href="#" id="seeAll">عرض الكل</a></div>
+        <div id="recentList"><p class="empty">جاري التحميل...</p></div>
       </div>
     </div>
 
-    <!-- فورم الزيارة -->
-    <div id="visitFormView" class="hidden">
-      <button class="field-back" onclick="showHome()">→ رجوع</button>
+    <!-- تسجيل زيارة -->
+    <div id="formView" class="hidden">
       <div class="card">
-        <h1 id="visitFormTitle">تسجيل زيارة</h1>
-        <p class="sub" id="visitFormSub"></p>
+        <div class="f">
+          <label id="targetLabel">اختر</label>
+          <div class="search"><span>🔍</span><input type="search" id="targetSearch" placeholder="ابحث بالاسم أو المنطقة..."></div>
+          <div class="targets" id="targetList"></div>
+        </div>
+        <div class="gps"><span id="gpsIcon">📍</span><span id="gpsStatus">جاري تحديد الموقع...</span></div>
 
-        <label id="targetLabel">اختر</label>
-        <input type="text" id="targetSearch" placeholder="ابحث بالاسم..." oninput="filterTargets()">
-        <select id="targetSelect" size="5" style="height:130px;"></select>
-
-        <div class="gps-line" id="gpsLine"><span id="gpsIcon">📍</span> <span id="gpsStatus">جاري تحديد الموقع...</span></div>
+        <label>نتيجة الزيارة</label>
+        <div class="seg res" id="resultSeg"><button data-v="ناجحة" class="on">ناجحة</button><button data-v="مؤجلة">مؤجلة</button><button data-v="لم تتم">لم تتم</button></div>
 
         <div class="row2">
-          <div><label>المدة (دقيقة)</label><input type="number" id="fDuration" value="15"></div>
-          <div><label>النتيجة</label><select id="fResult"><option>ناجحة</option><option>لم تتم</option><option>مؤجلة</option></select></div>
+          <div class="f"><label>المدة (دقيقة)</label><div class="stepper"><button type="button" data-step="duration" data-d="-5">−</button><input type="number" id="fDuration" value="15" inputmode="numeric"><button type="button" data-step="duration" data-d="5">+</button></div></div>
+          <div class="f"><label>عينات مجانية</label><div class="stepper"><button type="button" data-step="samples" data-d="-1">−</button><input type="number" id="fSamples" value="0" inputmode="numeric"><button type="button" data-step="samples" data-d="1">+</button></div></div>
         </div>
-        <div class="row2">
-          <div><label>المنتجات المعروضة</label><input type="text" id="fProducts" placeholder="مثال: Futimmune"></div>
-          <div><label>عينات مجانية</label><input type="number" id="fSamples" value="0"></div>
-        </div>
+
+        <label>المنتجات المعروضة</label>
+        <div class="prods" id="prodChips"></div>
+
         <label>تقييم الزيارة</label>
-        <select id="fRating">
-          <option value="5">ممتاز (5)</option><option value="4">جيد جداً (4)</option>
-          <option value="3" selected>جيد (3)</option><option value="2">مقبول (2)</option><option value="1">ضعيف (1)</option>
-        </select>
-        <label>ملاحظات</label>
-        <textarea id="fNotes" placeholder="أي ملاحظات عن الزيارة..."></textarea>
-        <p class="err" id="visitFormError"></p>
-        <button class="primary" onclick="submitVisit()">حفظ الزيارة</button>
+        <div class="stars" id="stars"></div>
+
+        <div class="f"><label>موعد الزيارة القادمة (اختياري)</label><input type="date" id="fNext"></div>
+        <div class="f"><label>ملاحظات</label><textarea id="fNotes" placeholder="أي ملاحظات عن الزيارة..."></textarea></div>
+        <p class="err" id="formError"></p>
+        <button class="btn btn-gold" id="saveVisit">حفظ الزيارة</button>
       </div>
     </div>
 
-    <!-- قائمة زياراتي -->
-    <div id="myVisitsView" class="hidden">
-      <button class="field-back" onclick="showHome()">→ رجوع</button>
-      <div class="card">
-        <h1>زياراتي اليوم</h1>
-        <div id="myVisitsList"><p class="empty">جاري التحميل...</p></div>
-      </div>
+    <!-- زياراتي -->
+    <div id="mineView" class="hidden">
+      <div class="seg" id="rangeSeg"><button data-r="today" class="on">اليوم</button><button data-r="week">آخر 7 أيام</button><button data-r="month">هذا الشهر</button></div>
+      <div class="card"><div id="mineList"><p class="empty">جاري التحميل...</p></div></div>
     </div>
   </div>
-</div>
+</section>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+const APP_VERSION = '2.0.0';
+const FB_V = '10.12.2';
+const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-app.js`);
+const F = await import(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-firestore.js`);
+const A = await import(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-auth.js`);
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCymTFJLVjXbuZ0bo5sN6Z-ZdW3ECvGeU0",
-    authDomain: "futinnova-erp.firebaseapp.com",
-    projectId: "futinnova-erp",
-    storageBucket: "futinnova-erp.firebasestorage.app",
-    messagingSenderId: "671208626312",
-    appId: "1:671208626312:web:512191cbb6d21c63dce73d"
-  };
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const auth = getAuth(app);
+const firebaseConfig = {
+  apiKey: "AIzaSyCymTFJLVjXbuZ0bo5sN6Z-ZdW3ECvGeU0",
+  authDomain: "futinnova-erp.firebaseapp.com",
+  projectId: "futinnova-erp",
+  storageBucket: "futinnova-erp.firebasestorage.app",
+  messagingSenderId: "671208626312",
+  appId: "1:671208626312:web:512191cbb6d21c63dce73d"
+};
+const app = initializeApp(firebaseConfig);
+let db;
+try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); }
+catch (e) { db = F.getFirestore(app); }
+const auth = A.getAuth(app);
+try { await A.setPersistence(auth, A.browserLocalPersistence); } catch (e) {}
 
-  const QUEUE_KEY = 'futinnova_pending_visits';
-  const CACHE_KEY = 'futinnova_targets_cache';
+const $ = id => document.getElementById(id);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const localISO = d => { const z = d.getTimezoneOffset() * 60000; return new Date(d.getTime() - z).toISOString().slice(0, 10); };
+const today = () => localISO(new Date());
+const newId = () => { const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; let s = ''; for (const b of crypto.getRandomValues(new Uint8Array(20))) s += a[b % a.length]; return s; };
+const norm = s => String(s || '').trim().toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+const QUEUE = 'futinnova_pending_visits_v2', OLDQ = 'futinnova_pending_visits', PROFILE = 'futinnova_rep_profile_v2', CACHE = 'futinnova_cache_v2_';
+$('verLine').textContent = 'الإصدار ' + APP_VERSION;
 
-  let repProfile = null;   // { id, name, region, kind: 'medical'|'sales' }
-  let targets = [];        // قائمة الأطباء أو العملاء حسب نوع المندوب
-  let currentLat = null, currentLng = null;
+let rep = null, targets = [], products = [], myVisits = [], lat = null, lng = null, acc = null;
+let selTarget = null, result = 'ناجحة', rating = 3, chosenProds = new Set(), range = 'today', view = 'home', saving = false;
 
-  function toast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.add('show');
-    setTimeout(()=>t.classList.remove('show'), 2600);
+function toast(msg, bad) { const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', 2800); }
+const cacheSet = (k, v) => { try { localStorage.setItem(CACHE + k, JSON.stringify(v)); } catch (e) {} };
+const cacheGet = (k, d) => { try { return JSON.parse(localStorage.getItem(CACHE + k)) ?? d; } catch (e) { return d; } };
+
+// ---------- الشبكة وطابور الرفع ----------
+function getQ() { try { return JSON.parse(localStorage.getItem(QUEUE) || '[]'); } catch (e) { return []; } }
+function setQ(q) { localStorage.setItem(QUEUE, JSON.stringify(q)); renderPending(); }
+// ترحيل طابور النسخة القديمة (لو فيه زيارات لسه مترفعتش)
+try { const old = JSON.parse(localStorage.getItem(OLDQ) || '[]'); if (old.length) { setQ(getQ().concat(old.map(v => { const { _localId, ...d } = v; return { ...d, _id: newId(), date: d.date || today() }; }))); localStorage.removeItem(OLDQ); } } catch (e) {}
+function renderPending() { const n = getQ().length; $('pendingBanner').classList.toggle('hidden', !n); $('pendingCount').textContent = n; }
+function netUI() { const on = navigator.onLine; $('netDot').className = 'dot' + (on ? ' on' : ''); $('netLabel').textContent = on ? 'متصل' : 'أوفلاين'; if (on) flush(); }
+addEventListener('online', netUI); addEventListener('offline', netUI);
+let flushing = false;
+async function flush(manual) {
+  if (flushing || !auth.currentUser) return; const q = getQ(); if (!q.length) { if (manual) toast('مفيش زيارات في الانتظار'); return; }
+  flushing = true; let ok = 0; const left = [];
+  for (const v of q) {
+    const { _id, ...data } = v;
+    try { await withTimeout(F.setDoc(F.doc(db, 'visits', _id), { ...data, createdAt: new Date(data.createdAt || Date.now()), syncedAt: new Date() }), 15000); ok++; }
+    catch (e) { left.push(v); }
   }
+  setQ(left); flushing = false;
+  if (ok) { toast(`✅ تم رفع ${ok} زيارة`); loadMine(); }
+  else if (manual) toast('تعذر الرفع — تأكد من الإنترنت', true);
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]);
+setInterval(() => { if (navigator.onLine) flush(); }, 30000);
+$('syncNow').onclick = () => flush(true);
 
-  // ============ الشبكة ============
-  function updateNetStatus() {
-    const online = navigator.onLine;
-    document.getElementById('netDot').className = 'dot ' + (online ? 'on' : 'off');
-    document.getElementById('netLabel').textContent = online ? 'متصل' : 'غير متصل';
-    if (online) flushQueue();
+// ---------- الدخول ----------
+$('pwEye').onclick = () => { const i = $('loginPassword'); i.type = i.type === 'password' ? 'text' : 'password'; };
+$('loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+$('loginBtn').onclick = doLogin;
+async function doLogin() {
+  const email = $('loginEmail').value.trim(), pass = $('loginPassword').value, er = $('loginError');
+  er.textContent = '';
+  if (!email || !pass) { er.textContent = 'أدخل الإيميل وكلمة المرور'; return; }
+  $('loginBtn').disabled = true; $('loginBtn').textContent = 'جاري الدخول...';
+  try { await A.signInWithEmailAndPassword(auth, email, pass); }
+  catch (e) {
+    const c = e && e.code;
+    er.textContent = !navigator.onLine ? 'لا يوجد إنترنت — أول دخول محتاج نت' : c === 'auth/too-many-requests' ? 'محاولات كتير — حاول بعد شوية' : c === 'auth/user-disabled' ? 'الحساب ده موقوف' : 'الإيميل أو كلمة المرور غير صحيحة' + (/[؀-ۿ]/.test(pass) ? ' (لاحظ إن الكيبورد عربي)' : '');
   }
-  window.addEventListener('online', updateNetStatus);
-  window.addEventListener('offline', updateNetStatus);
+  $('loginBtn').disabled = false; $('loginBtn').textContent = 'تسجيل الدخول';
+}
+$('logoutBtn').onclick = async () => {
+  if (getQ().length && !confirm('فيه زيارات لسه مترفعتش. هتفضل محفوظة على الموبايل وهترفع لما تدخل تاني. تسجيل الخروج؟')) return;
+  localStorage.removeItem(PROFILE); rep = null; await A.signOut(auth);
+};
 
-  // ============ قائمة الانتظار (Offline Queue) ============
-  function getQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch(e) { return []; } }
-  function setQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); renderPendingBanner(); }
-  function renderPendingBanner() {
-    const q = getQueue();
-    document.getElementById('pendingBanner').classList.toggle('hidden', q.length === 0);
-    document.getElementById('pendingCount').textContent = q.length;
-  }
-
-  async function flushQueue() {
-    let q = getQueue();
-    if (q.length === 0) return;
-    const remaining = [];
-    for (const v of q) {
-      try {
-        const { _localId, ...data } = v;
-        await addDoc(collection(db, 'visits'), data);
-      } catch (e) {
-        remaining.push(v);
-      }
+async function resolveRep(email) {
+  email = email.toLowerCase();
+  try {
+    // سجل المستخدم في «إدارة المستخدمين» (مطلوب لقواعد الأمان)
+    const u = await withTimeout(F.getDoc(F.doc(db, 'users', email)), 12000).catch(() => null);
+    if (u && u.exists() && u.data().active === false) return { error: 'حسابك موقوف — راجع الإدارة' };
+    for (const [col, kind] of [['medicalReps', 'medical'], ['salesReps', 'sales']]) {
+      const s = await withTimeout(F.getDocs(F.query(F.collection(db, col), F.where('authEmail', '==', email))), 12000);
+      if (!s.empty) { const d = s.docs[0], x = d.data(); const p = { id: d.id, name: x.name, region: x.region || '', district: x.district || '', target: Number(x.target) || 0, kind, email }; localStorage.setItem(PROFILE, JSON.stringify(p)); return p; }
     }
-    setQueue(remaining);
-    if (remaining.length < q.length) { toast(`✅ تم رفع ${q.length - remaining.length} زيارة كانت في الانتظار`); loadRecentVisits(); }
+    return { error: 'حسابك مش مربوط بأي مندوب — اطلب من الإدارة تكتب إيميلك في بطاقة المندوب' };
+  } catch (e) {
+    const c = JSON.parse(localStorage.getItem(PROFILE) || 'null');
+    if (c && c.email === email) return c;
+    if (e && e.code === 'permission-denied') return { error: 'مفيش صلاحية — لازم الإدارة تضيفك في «إدارة المستخدمين» بنفس الإيميل' };
+    return { error: 'تعذر تحميل بياناتك — تأكد من الإنترنت' };
   }
+}
 
-  // ============ تسجيل الدخول ============
-  window.doLogin = async function() {
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value;
-    const errBox = document.getElementById('loginError');
-    errBox.textContent = '';
-    if (!email || !password) { errBox.textContent = 'أدخل الإيميل وكلمة المرور'; return; }
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-    } catch (e) {
-      errBox.textContent = navigator.onLine ? 'بيانات الدخول غير صحيحة' : 'لا يوجد اتصال بالإنترنت - الدخول لأول مرة يحتاج نت';
-    }
+A.onAuthStateChanged(auth, async user => {
+  if (!user) { $('appScreen').classList.add('hidden'); $('loginScreen').classList.remove('hidden'); return; }
+  const p = await resolveRep(user.email || '');
+  if (p.error) { $('loginError').textContent = p.error; await A.signOut(auth); return; }
+  rep = p;
+  $('loginScreen').classList.add('hidden'); $('appScreen').classList.remove('hidden');
+  netUI(); renderPending(); show('home');
+  loadLists(); loadMine();
+});
+
+// ---------- البيانات ----------
+async function loadLists() {
+  const col = rep.kind === 'medical' ? 'doctors' : 'customers';
+  targets = cacheGet(col, []); products = cacheGet('products', []);
+  try {
+    const [ts, ps] = await Promise.all([withTimeout(F.getDocs(F.collection(db, col)), 15000), withTimeout(F.getDocs(F.collection(db, 'products')), 15000)]);
+    targets = ts.docs.map(d => { const x = d.data(); return { id: d.id, name: x.name || '', region: x.region || '', district: x.district || '', extra: x.specialty || x.type || '', hospital: x.hospital || '' }; });
+    products = ps.docs.map(d => ({ id: d.id, name: d.data().name || '' })).filter(p => p.name);
+    cacheSet(col, targets); cacheSet('products', products);
+  } catch (e) {}
+  if (view === 'form') { renderTargets(); renderProds(); }
+  if (view === 'home') renderHome();
+  if (view === 'mine') renderMine();
+}
+async function loadMine() {
+  if (!rep) return;
+  try {
+    const s = await withTimeout(F.getDocs(F.query(F.collection(db, 'visits'), F.where('repId', '==', rep.id))), 15000);
+    myVisits = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(v => v.type === (rep.kind === 'medical' ? 'medical' : 'sales'));
+    cacheSet('mine_' + rep.id, myVisits.map(v => ({ ...v, createdAt: v.createdAt && v.createdAt.seconds ? v.createdAt.seconds * 1000 : v.createdAt })));
+  } catch (e) { myVisits = cacheGet('mine_' + rep.id, []); }
+  renderHome(); if (view === 'mine') renderMine();
+}
+const allVisits = () => {
+  const q = getQ().filter(v => v.repId === rep.id).map(v => ({ ...v, id: v._id, _pending: true }));
+  const ids = new Set(q.map(v => v.id));
+  return q.concat(myVisits.filter(v => !ids.has(v.id))).sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.visitTime || '').localeCompare(String(a.visitTime || '')));
+};
+const tId = v => String(v.targetId || '').replace(/^[dc]_/, '');
+const tName = v => { const t = targets.find(x => x.id === tId(v)); return t ? t.name : (v.targetName || (v.type === 'medical' ? 'طبيب' : 'عميل')); };
+
+// ---------- الشاشات ----------
+function show(v) {
+  view = v;
+  ['homeView', 'formView', 'mineView'].forEach(id => $(id).classList.add('hidden'));
+  $(v + 'View').classList.remove('hidden');
+  $('backBtn').classList.toggle('hidden', v === 'home');
+  $('hdrTitle').textContent = v === 'home' ? rep.name : v === 'form' ? (rep.kind === 'medical' ? 'زيارة طبيب' : 'زيارة عميل') : 'زياراتي';
+  $('hdrSub').textContent = (rep.kind === 'medical' ? 'مندوب طبي' : 'مندوب مبيعات') + (rep.region ? ' — ' + rep.region : '');
+  scrollTo(0, 0);
+  if (v === 'home') renderHome();
+  if (v === 'mine') renderMine();
+}
+$('backBtn').onclick = () => { if (view === 'form' && (selTarget || $('fNotes').value) && !confirm('الخروج من غير حفظ الزيارة؟')) return; if (history.state && history.state.v) history.back(); else show('home'); };
+$('goNew').onclick = openForm; $('goMine').onclick = () => { history.pushState({ v: 'mine' }, ''); show('mine'); };
+$('seeAll').onclick = e => { e.preventDefault(); history.pushState({ v: 'mine' }, ''); show('mine'); };
+addEventListener('popstate', () => { if (view !== 'home') show('home'); });
+
+function renderHome() {
+  if (!rep) return;
+  const all = allVisits(), t = today(), m = t.slice(0, 7);
+  const dayN = all.filter(v => v.date === t).length, monN = all.filter(v => String(v.date).slice(0, 7) === m);
+  const ok = monN.filter(v => v.result === 'ناجحة').length;
+  const target = rep.kind === 'medical' ? rep.target : 0;
+  const pct = target ? Math.min(100, Math.round(monN.length / target * 100)) : 0;
+  $('stats').innerHTML = `<div class="stat"><h4>زيارات اليوم</h4><div class="v">${dayN}</div><div class="s">${new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
+    <div class="stat"><h4>زيارات الشهر</h4><div class="v">${monN.length}${target ? `<small style="font-size:13px;color:var(--muted)"> / ${target}</small>` : ''}</div>${target ? `<div class="bar"><div style="width:${pct}%"></div></div><div class="s">${pct}% من الهدف</div>` : `<div class="s">${ok} ناجحة</div>`}</div>`;
+  const rec = all.slice(0, 5);
+  $('recentList').innerHTML = rec.length ? rec.map(itemHTML).join('') : '<p class="empty">لسه مفيش زيارات — ابدأ بتسجيل أول زيارة</p>';
+}
+function itemHTML(v) {
+  const cls = v._pending ? 'c-wait' : v.result === 'ناجحة' ? 'c-ok' : v.result === 'لم تتم' ? 'c-bad' : 'c-mid';
+  const lbl = v._pending ? 'قيد الرفع' : v.result || '';
+  return `<div class="vi"><div class="av">${v.type === 'medical' ? '🩺' : '🏪'}</div><div class="tx"><div class="nm">${esc(tName(v))}</div><div class="mt">${esc(v.date)}${v.visitTime ? ' · ' + esc(v.visitTime) : ''}${v.samples ? ' · ' + v.samples + ' عينة' : ''}${v.lat ? ' · 📍' : ''}</div></div><span class="chip ${cls}">${esc(lbl)}</span></div>`;
+}
+function renderMine() {
+  const t = today(), d7 = localISO(new Date(Date.now() - 6 * 864e5)), m = t.slice(0, 7);
+  const list = allVisits().filter(v => range === 'today' ? v.date === t : range === 'week' ? v.date >= d7 && v.date <= t : String(v.date).slice(0, 7) === m);
+  $('mineList').innerHTML = list.length ? `<div class="sec-t">${list.length} زيارة</div>` + list.map(itemHTML).join('') : '<p class="empty">لا توجد زيارات في الفترة دي</p>';
+}
+$('rangeSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; range = b.dataset.r; [...$('rangeSeg').children].forEach(x => x.classList.toggle('on', x === b)); renderMine(); };
+
+// ---------- فورم الزيارة ----------
+function openForm() {
+  selTarget = null; result = 'ناجحة'; rating = 3; chosenProds = new Set();
+  $('targetSearch').value = ''; $('fDuration').value = 15; $('fSamples').value = 0; $('fNotes').value = ''; $('fNext').value = ''; $('formError').textContent = '';
+  $('targetLabel').textContent = rep.kind === 'medical' ? 'اختر الطبيب' : 'اختر العميل (صيدلية/مخزن)';
+  [...$('resultSeg').children].forEach(x => x.classList.toggle('on', x.dataset.v === result));
+  history.pushState({ v: 'form' }, '');
+  show('form'); renderTargets(); renderProds(); renderStars(); captureGPS();
+}
+function renderTargets() {
+  const q = norm($('targetSearch').value);
+  let list = targets.filter(t => !q || norm(t.name + ' ' + t.region + ' ' + t.district + ' ' + t.hospital).includes(q));
+  const mine = list.filter(t => rep.region && t.region === rep.region), others = list.filter(t => !(rep.region && t.region === rep.region));
+  const recentIds = [...new Set(allVisits().map(tId))].slice(0, 5);
+  const row = t => `<div class="t${selTarget === t.id ? ' sel' : ''}" data-id="${esc(t.id)}"><div><b>${esc(t.name)}</b><br><small>${esc([t.extra, t.hospital, t.district || t.region].filter(Boolean).join(' · '))}</small></div>${recentIds.includes(t.id) ? '<span class="grp">زرته قريب</span>' : ''}</div>`;
+  $('targetList').innerHTML = !targets.length ? '<p class="empty">جاري تحميل القائمة...</p>' : !list.length ? '<p class="empty">لا توجد نتائج</p>' :
+    (mine.length && others.length ? `<div class="t" style="background:#f6f8fb"><small>منطقتك (${esc(rep.region)})</small></div>` : '') + mine.map(row).join('') +
+    (mine.length && others.length ? '<div class="t" style="background:#f6f8fb"><small>مناطق أخرى</small></div>' : '') + others.slice(0, 200).map(row).join('');
+}
+$('targetSearch').addEventListener('input', renderTargets);
+$('targetList').onclick = e => { const r = e.target.closest('.t[data-id]'); if (!r) return; selTarget = r.dataset.id; renderTargets(); $('formError').textContent = ''; };
+function renderProds() {
+  $('prodChips').innerHTML = products.length ? products.map(p => `<button type="button" data-n="${esc(p.name)}" class="${chosenProds.has(p.name) ? 'on' : ''}">${esc(p.name)}</button>`).join('') : '<small style="color:var(--muted)">لا توجد منتجات</small>';
+}
+$('prodChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.n; chosenProds.has(n) ? chosenProds.delete(n) : chosenProds.add(n); b.classList.toggle('on'); };
+function renderStars() { $('stars').innerHTML = [1, 2, 3, 4, 5].map(i => `<button type="button" data-s="${i}" class="${i <= rating ? 'on' : ''}" aria-label="${i}">★</button>`).join(''); }
+$('stars').onclick = e => { const b = e.target.closest('button'); if (!b) return; rating = +b.dataset.s; renderStars(); };
+$('resultSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; result = b.dataset.v; [...$('resultSeg').children].forEach(x => x.classList.toggle('on', x === b)); };
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { const i = $(b.dataset.step === 'duration' ? 'fDuration' : 'fSamples'); i.value = Math.max(0, (parseInt(i.value) || 0) + parseInt(b.dataset.d)); });
+
+function captureGPS() {
+  lat = lng = acc = null;
+  $('gpsIcon').textContent = '📍'; $('gpsStatus').textContent = 'جاري تحديد الموقع...';
+  if (!navigator.geolocation) { $('gpsStatus').textContent = 'الموقع غير مدعوم في الجهاز ده'; return; }
+  navigator.geolocation.getCurrentPosition(p => { lat = +p.coords.latitude.toFixed(6); lng = +p.coords.longitude.toFixed(6); acc = Math.round(p.coords.accuracy); $('gpsIcon').textContent = '✅'; $('gpsStatus').textContent = `تم تحديد الموقع (دقة ${acc} م)`; },
+    () => { $('gpsIcon').textContent = '⚠️'; $('gpsStatus').innerHTML = 'تعذر تحديد الموقع — <a href="#" id="gpsRetry">حاول تاني</a> (الزيارة هتتحفظ من غيره)'; const r = $('gpsRetry'); if (r) r.onclick = ev => { ev.preventDefault(); captureGPS(); }; },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+
+$('saveVisit').onclick = async () => {
+  if (saving) return;
+  if (!selTarget) { $('formError').textContent = rep.kind === 'medical' ? 'اختر الطبيب من القائمة' : 'اختر العميل من القائمة'; $('targetSearch').focus(); return; }
+  const t = targets.find(x => x.id === selTarget), now = new Date(), id = newId();
+  const data = {
+    type: rep.kind === 'medical' ? 'medical' : 'sales', targetId: selTarget, targetName: t ? t.name : '',
+    repId: rep.id, repName: rep.name, repKind: rep.kind, repEmail: rep.email,
+    date: localISO(now), visitTime: now.toTimeString().slice(0, 5),
+    duration: Math.max(0, parseInt($('fDuration').value) || 0), result, products: [...chosenProds].join('، '),
+    samples: Math.max(0, parseInt($('fSamples').value) || 0), rating, notes: $('fNotes').value.trim(), nextVisit: $('fNext').value || '',
+    lat, lng, accuracy: acc, source: 'mobile', appVersion: APP_VERSION, createdAt: now.getTime(), updatedAt: now.getTime()
   };
-  window.doLogout = function() { repProfile = null; localStorage.removeItem('futinnova_rep_profile'); signOut(auth); };
-
-  onAuthStateChanged(auth, async (user) => {
-    if (user) {
-      await resolveRepProfile(user.email);
-      if (!repProfile) {
-        toast('حسابك غير مربوط بأي مندوب — راجع الإدارة');
-        return;
-      }
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('appScreen').classList.remove('hidden');
-      document.getElementById('repNameLabel').textContent = `${repProfile.name} (${repProfile.kind === 'medical' ? 'مندوب طبي' : 'مندوب مبيعات'})`;
-      updateNetStatus();
-      renderPendingBanner();
-      loadRecentVisits();
-    } else {
-      document.getElementById('loginScreen').classList.remove('hidden');
-      document.getElementById('appScreen').classList.add('hidden');
-    }
-  });
-
-  // مطابقة المستخدم بسجله كمندوب طبي أو مندوب مبيعات عن طريق authEmail
-  async function resolveRepProfile(email) {
-    repProfile = null;
-    const cachedProfile = localStorage.getItem('futinnova_rep_profile');
-    try {
-      const medSnap = await getDocs(query(collection(db, 'medicalReps'), where('authEmail', '==', email.toLowerCase())));
-      if (!medSnap.empty) {
-        const d = medSnap.docs[0];
-        repProfile = { id: d.id, name: d.data().name, region: d.data().region, kind: 'medical' };
-      } else {
-        const salesSnap = await getDocs(query(collection(db, 'salesReps'), where('authEmail', '==', email.toLowerCase())));
-        if (!salesSnap.empty) {
-          const d = salesSnap.docs[0];
-          repProfile = { id: d.id, name: d.data().name, region: d.data().region, kind: 'sales' };
-        }
-      }
-      if (repProfile) localStorage.setItem('futinnova_rep_profile', JSON.stringify(repProfile));
-    } catch (e) {
-      // أوفلاين - استخدم آخر بروفايل محفوظ لو موجود
-      if (cachedProfile) repProfile = JSON.parse(cachedProfile);
-    }
+  saving = true; $('saveVisit').disabled = true; $('saveVisit').textContent = 'جاري الحفظ...';
+  // نحفظها في الطابور الأول (برقم ثابت) عشان متتكررش لو النت فصل في النص
+  setQ(getQ().concat([{ ...data, _id: id }]));
+  let synced = false;
+  if (navigator.onLine) {
+    try { await withTimeout(F.setDoc(F.doc(db, 'visits', id), { ...data, createdAt: now, updatedAt: now, syncedAt: new Date() }), 12000); setQ(getQ().filter(v => v._id !== id)); synced = true; } catch (e) {}
   }
+  toast(synced ? '✅ تم حفظ الزيارة' : '📴 اتحفظت على الموبايل — هترفع لما النت يرجع');
+  saving = false; $('saveVisit').disabled = false; $('saveVisit').textContent = 'حفظ الزيارة';
+  if (synced) myVisits.unshift({ ...data, id });
+  if (history.state && history.state.v) history.back(); show('home');
+};
 
-  // ============ تحميل قائمة الأطباء / العملاء (مع كاش للعمل أوفلاين) ============
-  async function loadTargets() {
-    const cacheKey = CACHE_KEY + '_' + repProfile.kind;
-    try {
-      const colName = repProfile.kind === 'medical' ? 'doctors' : 'customers';
-      const snap = await getDocs(collection(db, colName));
-      targets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      localStorage.setItem(cacheKey, JSON.stringify(targets));
-    } catch (e) {
-      const cached = localStorage.getItem(cacheKey);
-      targets = cached ? JSON.parse(cached) : [];
-    }
-  }
-
-  function fillTargetSelect(list) {
-    const sel = document.getElementById('targetSelect');
-    sel.innerHTML = list.map(t => `<option value="${t.id}">${t.name}${t.region ? ' - ' + t.region : ''}</option>`).join('') || '<option disabled>لا توجد نتائج</option>';
-  }
-  window.filterTargets = function() {
-    const q = document.getElementById('targetSearch').value.trim().toLowerCase();
-    const filtered = q ? targets.filter(t => (t.name||'').toLowerCase().includes(q)) : targets;
-    fillTargetSelect(filtered);
-  };
-
-  // ============ GPS ============
-  function captureLocation() {
-    currentLat = null; currentLng = null;
-    const statusEl = document.getElementById('gpsStatus');
-    const iconEl = document.getElementById('gpsIcon');
-    statusEl.textContent = 'جاري تحديد الموقع...'; iconEl.textContent = '📍';
-    if (!navigator.geolocation) { statusEl.textContent = 'الموقع غير مدعوم في هذا الجهاز'; return; }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        currentLat = pos.coords.latitude; currentLng = pos.coords.longitude;
-        statusEl.textContent = 'تم تحديد الموقع ✓'; iconEl.textContent = '✅';
-      },
-      (err) => { statusEl.textContent = 'تعذّر تحديد الموقع (هيُحفظ من غيره)'; iconEl.textContent = '⚠️'; },
-      { enableHighAccuracy:true, timeout:10000 }
-    );
-  }
-
-  // ============ التنقل بين الشاشات ============
-  window.showHome = function() {
-    document.getElementById('homeView').classList.remove('hidden');
-    document.getElementById('visitFormView').classList.add('hidden');
-    document.getElementById('myVisitsView').classList.add('hidden');
-  };
-  window.openVisitForm = async function() {
-    document.getElementById('homeView').classList.add('hidden');
-    document.getElementById('visitFormView').classList.remove('hidden');
-    document.getElementById('myVisitsView').classList.add('hidden');
-    document.getElementById('visitFormError').textContent = '';
-    document.getElementById('targetSearch').value = '';
-    const isMed = repProfile.kind === 'medical';
-    document.getElementById('visitFormTitle').textContent = isMed ? 'تسجيل زيارة طبيب' : 'تسجيل زيارة عميل';
-    document.getElementById('visitFormSub').textContent = repProfile.name + ' - ' + (repProfile.region || '');
-    document.getElementById('targetLabel').textContent = isMed ? 'اختر الطبيب' : 'اختر العميل (صيدلية/مخزن)';
-    document.getElementById('targetSearch').placeholder = isMed ? 'ابحث باسم الطبيب...' : 'ابحث باسم العميل...';
-    await loadTargets();
-    fillTargetSelect(targets);
-    captureLocation();
-  };
-
-  window.submitVisit = async function() {
-    const errBox = document.getElementById('visitFormError');
-    errBox.textContent = '';
-    const targetId = document.getElementById('targetSelect').value;
-    if (!targetId) { errBox.textContent = 'اختر الطبيب/العميل من القائمة'; return; }
-    const selectedTarget = targets.find(t => String(t.id) === String(targetId));
-    const now = new Date();
-    // Canonical IDs are saved exactly as Firestore document IDs, without UI prefixes.
-    const data = {
-      type: repProfile.kind === 'medical' ? 'medical' : 'sales',
-      targetId: String(targetId),
-      targetName: selectedTarget?.name || '',
-      repId: String(repProfile.id),
-      repName: repProfile.name || '',
-      repKind: repProfile.kind,
-      date: now.toISOString().split('T')[0],
-      visitTime: now.toTimeString().slice(0,5),
-      duration: parseInt(document.getElementById('fDuration').value) || 15,
-      result: document.getElementById('fResult').value,
-      products: document.getElementById('fProducts').value,
-      samples: parseInt(document.getElementById('fSamples').value) || 0,
-      rating: parseInt(document.getElementById('fRating').value) || 3,
-      notes: document.getElementById('fNotes').value,
-      lat: currentLat, lng: currentLng,
-      source: 'mobile', createdAt: now, updatedAt: now
-    };
-    try {
-      if (!navigator.onLine) throw new Error('offline');
-      await addDoc(collection(db, 'visits'), data);
-      toast('✅ تم حفظ الزيارة بنجاح');
-    } catch (e) {
-      const q = getQueue();
-      q.push({ ...data, _localId: Date.now() });
-      setQueue(q);
-      toast('📴 محفوظة محليًا - هترفع تلقائيًا لما النت يرجع');
-    }
-    showHome();
-    loadRecentVisits();
-  };
-
-  // ============ عرض الزيارات ============
-  async function loadRecentVisits() {
-    const container = document.getElementById('recentVisitsList');
-    const pending = getQueue();
-    let synced = [];
-    try {
-      const snap = await getDocs(query(collection(db, 'visits'), where('repId', '==', repProfile.id)));
-      synced = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    } catch (e) { /* أوفلاين - هنعرض بس المحفوظ محليًا */ }
-    renderVisitList(container, pending, synced, 5);
-  }
-
-  window.showMyVisits = async function() {
-    document.getElementById('homeView').classList.add('hidden');
-    document.getElementById('myVisitsView').classList.remove('hidden');
-    document.getElementById('visitFormView').classList.add('hidden');
-    const container = document.getElementById('myVisitsList');
-    container.innerHTML = '<p class="empty">جاري التحميل...</p>';
-    const today = new Date().toISOString().split('T')[0];
-    const pending = getQueue().filter(v => v.date === today);
-    let synced = [];
-    try {
-      const snap = await getDocs(query(collection(db, 'visits'), where('repId', '==', repProfile.id), where('date', '==', today)));
-      synced = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    } catch (e) {}
-    renderVisitList(container, pending, synced, 50);
-  };
-
-  function targetName(v) {
-    const list = targets.length ? targets : [];
-    const rawId = String(v.targetId || '').replace(/^[dc]_/, '');
-    const t = list.find(x => String(x.id) === rawId);
-    return t ? t.name : (v.targetName || (v.type === 'medical' ? 'طبيب' : 'عميل'));
-  }
-
-  function renderVisitList(container, pending, synced, limit) {
-    const all = [...pending.map(v => ({...v, _pending:true})), ...synced.map(v => ({...v, _pending:false}))]
-      .sort((a,b) => (b.createdAt?.seconds || b._localId || 0) - (a.createdAt?.seconds || a._localId || 0))
-      .slice(0, limit);
-    if (all.length === 0) { container.innerHTML = '<p class="empty">لا توجد زيارات مسجّلة</p>'; return; }
-    container.innerHTML = all.map(v => `
-      <div class="visit-item">
-        <div>
-          <div class="name">${targetName(v)}</div>
-          <div class="meta">${v.date} · ${v.result || ''} ${v.lat ? '· 📍' : ''}</div>
-        </div>
-        <span class="badge-sync ${v._pending ? 'pending' : 'synced'}">${v._pending ? 'قيد الرفع' : 'تم الرفع'}</span>
-      </div>`).join('');
-  }
-
-  // محاولة رفع الطابور كل 20 ثانية لو النت رجع فجأة من غير حدث online
-  setInterval(() => { if (navigator.onLine) flushQueue(); }, 20000);
+// ---------- تثبيت التطبيق (PWA) ----------
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('installBox').classList.remove('hidden'); });
+$('installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('installBox').classList.add('hidden'); };
+addEventListener('appinstalled', () => $('installBox').classList.add('hidden'));
 </script>
 </body>
 </html>
