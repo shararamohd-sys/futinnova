@@ -1,5 +1,5 @@
 // Futinnova — تطبيق زيارات المناديب: يخلي التطبيق يفتح من غير نت
-const CACHE = 'futinnova-visits-v2.1.0';
+const CACHE = 'futinnova-visits-v2.1.1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const FB = ['firebase-app.js', 'firebase-firestore.js', 'firebase-auth.js'].map(f => 'https://www.gstatic.com/firebasejs/10.12.2/' + f);
 self.addEventListener('install', e => {
